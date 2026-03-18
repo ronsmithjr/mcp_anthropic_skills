@@ -3,6 +3,41 @@ document.addEventListener('DOMContentLoaded', function() {
     const addBtn = document.getElementById('add-btn');
     const todoList = document.getElementById('todo-list');
 
+    // Theme toggle logic
+    const themeToggle = document.getElementById('theme-toggle');
+    const THEME_KEY = 'theme-preference';
+
+    function setTheme(theme) {
+        if (theme === 'dark') {
+            document.body.classList.add('dark-theme');
+        } else {
+            document.body.classList.remove('dark-theme');
+        }
+    }
+
+    function getSystemTheme() {
+        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+
+    function loadTheme() {
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved === 'dark' || saved === 'light') {
+            setTheme(saved);
+        } else {
+            setTheme(getSystemTheme());
+        }
+    }
+
+    function toggleTheme() {
+        const isDark = document.body.classList.toggle('dark-theme');
+        localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+    }
+
+    if (themeToggle) {
+        themeToggle.addEventListener('click', toggleTheme);
+    }
+    loadTheme();
+
     function createTodoItem(text) {
         const li = document.createElement('li');
         li.className = 'todo-item';
